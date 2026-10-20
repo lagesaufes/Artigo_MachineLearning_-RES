@@ -1,0 +1,196 @@
+﻿== Perfil por coluna ==
+                col    classe n_na pct_na n_unicos                                                                 exemplo
+             codigo   numeric    0    0.0     1511                         4200051 | 4200101 | 3100302 | 2600054 | 4300034
+            uni_fed character    0    0.0       24                                                  SC | MG | PE | RS | GO
+           poptotal   numeric    0    0.0     1484                                    2548 | 17960 | 13444 | 100346 | 4942
+             popurb   numeric    0    0.0     1461                                       695 | 10051 | 7354 | 92053 | 1191
+ faixa_populacional   numeric    0    0.0        5                                                       1 | 3 | 2 | 4 | 5
+          renp_gest character    0    0.0        4 Adm.publicaDireta | Autarquia | EmpresaPublica | SociedadeMistacomAdmPu
+              ge202 character    0    0.0        2                                                                   N | S
+              fn201 character    0    0.0        1                                                                       S
+              fn202 character    0    0.0        4          TaxaboletoEspec. | TaxaEspecificaIPTU | TaxBoletoAgua | Tarifa
+              fn205 character    0    0.0        2                                                                   S | N
+              fn221   numeric  109    7.2     1100                               69101.4 | 40000 | 35700 | 650000 | 216000
+              fn222   numeric    0    0.0     1471                      51011.57 | 39000 | 32004.31 | 287672.74 | 98035.73
+              fn220   numeric    0    0.0     1507                 131142.92 | 475000 | 1406967.76 | 5604425.25 | 470925.6
+              fn218   numeric  517   34.2      943           1406967.76 | 1828059.68 | 1413722.22 | 558203.43 | 1172979.91
+              fn219   numeric  365   24.2     1138                   475000 | 5604425.25 | 21347.34 | 320845.9 | 673507.37
+              fn223   numeric    0    0.0     1494         25147261.38 | 6.3e+07 | 35715391.21 | 172167698.49 | 31155264.9
+              fn224 character  186   12.3        2                                                                   N | S
+              co164   numeric    0    0.0     1295                                     1274 | 10051 | 11000 | 97405 | 3066
+              co134   numeric  567   37.5      133                                                   60 | 30 | 80 | 5 | 90
+              co135   numeric  109    7.2      162                                                 75 | 100 | 25 | 60 | 49
+              co136   numeric  581   38.5      125                                                   25 | 15 | 10 | 51 | 5
+              co008 character   89    5.9        2                                                                   N | S
+              co131 character   98    6.5        2                                                                   N | S
+              co154 character    0    0.0        2                                                                   S | N
+              co119   numeric    0    0.0     1320                                       233 | 3200 | 1300 | 36218 | 639.9
+              co111   numeric  999   66.1      473                                   3150 | 26696 | 10450 | 25559.8 | 2045
+              co115   numeric 1100   72.8      293                                             50 | 9522 | 1100 | 454 | 60
+              co021 character    0    0.0        2                                                                   N | S
+              cs001 character    0    0.0        2                                                                   S | N
+              cs026   numeric  637   42.2      649                                           39 | 1000 | 2016 | 600 | 54.4
+              in003   numeric    0    0.0      563                                        0.52 | 0.75 | 3.94 | 3.26 | 1.51
+              in004   numeric  366   24.2      820                                       100 | 1.15 | 18.5 | 54.68 | 45.22
+              in005   numeric    1    0.1     1383                                       38.9 | 8.21 | 2.27 | 5.13 | 20.82
+              in006   numeric    0    0.0     1471                                 188.69 | 47.26 | 191.32 | 60.88 | 395.4
+              in011   numeric    1    0.1     1391                                       73.4 | 3.88 | 4.35 | 3.13 | 82.31
+              in015   numeric    0    0.0     1068                                      50 | 55.96 | 81.82 | 97.07 | 62.04
+              in017   numeric  344   22.8      570                                      100 | 98.44 | 81.25 | 7.21 | 88.19
+              in021   numeric    0    0.0      226                                        0.92 | 0.87 | 0.48 | 1.08 | 1.47
+              in022   numeric  982   65.0      135                                        0.86 | 0.75 | 1.48 | 1.41 | 0.56
+              in023   numeric  255   16.9     1240                                148.44 | 426.33 | 61.41 | 14.48 | 120.36
+              in024   numeric  285   18.9     1118                                       100 | 39.39 | 39.68 | 9.04 | 81.5
+              in027   numeric 1089   72.1      392                                    1.59 | 35.67 | 10.53 | 65.14 | 13.39
+              in028   numeric    0    0.0      210                                         0.5 | 0.87 | 0.32 | 1.02 | 0.57
+              in030   numeric  712   47.1      359                                     100 | 81.59 | 64.39 | 98.98 | 27.22
+              in031   numeric  506   33.5      741                                       6.44 | 53.85 | 1.42 | 2.86 | 9.62
+              in032   numeric  505   33.4      907                                    21.58 | 95.19 | 5.57 | 10.12 | 25.75
+              in053   numeric 1182   78.2      292                                       8.05 | 15.49 | 0.9 | 28.22 | 6.32
+              in054   numeric  638   42.2      817                                  56.12 | 135.98 | 60.74 | 38.63 | 26.07
+              in041   numeric 1072   70.9       85                                        100 | 18.75 | 75 | 88.24 | 88.64
+              in042   numeric 1315   87.0       32                                        100 | 2.7 | 87.33 | 91.67 | 79.3
+              in046   numeric  482   31.9      931                                     60.61 | 31.05 | 0.54 | 34.17 | 9.23
+                 cl   numeric    0    0.0        2                                                                   1 | 0
+                 tr   numeric    1    0.1        2                                                                   1 | 0
+                 df   numeric    0    0.0        2                                                                   1 | 0
+                 vr   numeric    0    0.0        2                                                                   1 | 0
+                 cv   numeric    0    0.0        2                                                                   1 | 0
+                 lc   numeric    0    0.0        2                                                                   0 | 1
+                 lg   numeric    0    0.0        2                                                                   0 | 1
+                ot1   numeric    0    0.0        2                                                                   1 | 0
+                 re   numeric    2    0.1        2                                                                   1 | 0
+                 co   numeric    0    0.0        2                                                                   1 | 0
+                 in   numeric    1    0.1        2                                                                   1 | 0
+                 se   numeric    0    0.0        2                                                                   1 | 0
+                 te   numeric    0    0.0        2                                                                   0 | 1
+                 ua   numeric    0    0.0        2                                                                   0 | 1
+                 fa   numeric    0    0.0        2                                                                   0 | 1
+                 zn   numeric    1    0.1        2                                                                   0 | 1
+                 fq   numeric    0    0.0        2                                                                   1 | 0
+                 us   numeric    0    0.0        2                                                                   1 | 0
+                 ml   numeric    0    0.0        2                                                                   0 | 1
+                 pc   numeric    0    0.0        2                                                                   0 | 1
+                 ag   numeric    0    0.0        2                                                                   0 | 1
+                 vf   numeric    0    0.0        2                                                                   1 | 0
+                ot2   numeric    0    0.0        2                                                                   0 | 1
+                 cp   numeric    0    0.0        2                                                                   0 | 1
+                 ac   numeric    1    0.1        2                                                                   0 | 1
+                 uf   numeric    0    0.0        2                                                                   1 | 0
+                 tb   numeric    0    0.0        2                                                                   1 | 0
+                 fm   numeric    0    0.0        2                                                                   0 | 1
+               iptu   numeric    0    0.0        2                                                                   0 | 1
+                tbe   numeric    0    0.0        2                                                                   0 | 1
+                tar   numeric    1    0.1        2                                                                   0 | 1
+                tba   numeric    0    0.0        2                                                                   0 | 1
+               tbae   numeric    1    0.1        2                                                                   0 | 1
+               tiot   numeric    1    0.1        2                                                                   1 | 0
+
+== IN005 = FN222 / FN220 * 100 ? ==
+n comparáveis: 1510  | max |dif| = 5.384994  | correl = 0.9999808 
+IN005 NA: 1  -> codigo IBGE: 310790  fn222: 1  fn220: 193417 
+FN220 = FN218 + FN219?  878 casos; max|dif| = 1.490116e-08 
+
+== Faixa populacional x pop total ==
+# A tibble: 5 × 4
+  faixa_populacional     n     min     max
+               <dbl> <int>   <dbl>   <dbl>
+1                  1  1047     946   29994
+2                  2   283   30404   98239
+3                  3   103  100346  247032
+4                  4    67  256223  924624
+5                  5    11 1025360 6747815
+
+== UF ==
+
+ AC  AL  AM  AP  BA  DF  ES  GO  MG  MS  MT  PA  PB  PE  PI  PR  RJ  RN  RO  RR  RS  SC  SP  TO 
+  3   5   1   1   9   1  31  13 222  32  44  11   7  22   2 235  40  14  28   1 360 227 198   4 
+
+População total da amostra: 98944942 
+
+== Variáveis binárias 0/1: frequências ==
+cl     0:1  1:1510 
+tr     0:8  1:1502  NA:1 
+df     0:20  1:1491 
+vr     0:274  1:1237 
+cv     0:300  1:1211 
+lc     0:462  1:1049 
+lg     0:719  1:792 
+ot1    0:437  1:1074 
+re     0:3  1:1506  NA:2 
+co     0:8  1:1503 
+in     0:78  1:1432  NA:1 
+se     0:387  1:1124 
+te     0:821  1:690 
+ua     0:1350  1:161 
+fa     0:1132  1:379 
+zn     0:1356  1:154  NA:1 
+fq     0:1188  1:323 
+us     0:503  1:1008 
+ml     0:1267  1:244 
+pc     0:1499  1:12 
+ag     0:1470  1:41 
+vf     0:866  1:645 
+ot2    0:1164  1:347 
+cp     0:1359  1:152 
+ac     0:977  1:533  NA:1 
+uf     0:550  1:961 
+tb     0:218  1:1293 
+fm     0:1214  1:297 
+iptu   0:247  1:1264 
+tbe    0:1470  1:41 
+tar    0:1507  1:3  NA:1 
+tba    0:1378  1:133 
+tbae   0:1474  1:36  NA:1 
+tiot   0:1443  1:67  NA:1 
+
+Tabela cruzada fn202 x flags de arrecadação:
+                    iptu
+fn202                   0    1
+  Tarifa                3    2
+  TaxaboletoEspec.     39   26
+  TaxaEspecificaIPTU   59 1194
+  TaxBoletoAgua       146   42
+                    tba
+fn202                   0    1
+  Tarifa                5    0
+  TaxaboletoEspec.     64    1
+  TaxaEspecificaIPTU 1236   17
+  TaxBoletoAgua        73  115
+                    tar
+fn202                   0    1
+  Tarifa                2    3
+  TaxaboletoEspec.     65    0
+  TaxaEspecificaIPTU 1252    0
+  TaxBoletoAgua       188    0
+                    tbe
+fn202                   0    1
+  Tarifa                5    0
+  TaxaboletoEspec.     29   36
+  TaxaEspecificaIPTU 1249    4
+  TaxBoletoAgua       187    1
+                    tbae
+fn202                   0    1
+  Tarifa                5    0
+  TaxaboletoEspec.     64    1
+  TaxaEspecificaIPTU 1247    6
+  TaxBoletoAgua       158   29
+
+renp_gest:
+
+     Adm.publicaDireta              Autarquia         EmpresaPublica SociedadeMistacomAdmPu 
+                  1400                     64                     35                     12 
+
+co154 / swc(cs001) / co008 / fn205:
+
+  N   S 
+640 871 
+
+  N   S 
+630 881 
+
+   N    S <NA> 
+ 962  460   89 
+
+   N    S 
+1184  327 

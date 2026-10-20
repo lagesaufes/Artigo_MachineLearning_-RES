@@ -1,0 +1,146 @@
+== Desfecho: IN005 >= 100% ==
+Base: 1511 | analisados: 1510 | YES: 122 (8.1%) | NOT: 1388 (91.9%) 
+   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+   0.06   12.19   30.37   41.37   61.52  479.41 
+    10%     25%     50%     75%     90%     95% 
+  5.219  12.192  30.370  61.525  92.885 107.001 
+Mediana IN005 (%): YES vs NOT
+   NOT    YES 
+ 26.89 112.12 
+Razão receita/despesa < 10%: 295 
+Pop. total amostra (SNIS): 98934405 
+                                            variavel                         nivel    n n_YES pct_YES  IC_lo  IC_hi p_fisher V_cramer p_holm
+1                           Fee collection mechanism                        Tariff    5     2  40.000 11.762 76.928    0.000    0.143  0.000
+2                           Fee collection mechanism Specific fee on separate bill   65     3   4.615  1.582 12.714    0.000    0.143  0.000
+3                           Fee collection mechanism     Specific fee on IPTU bill 1252    85   6.789  5.524  8.319    0.000    0.143  0.000
+4                           Fee collection mechanism             Fee on water bill  188    32  17.021 12.323 23.041    0.000    0.143  0.000
+5                                  Management entity  Direct public administration 1399   100   7.148  5.912  8.619    0.000    0.131  0.000
+6                                  Management entity  Autarchy (autonomous agency)   64    11  17.188  9.878 28.213    0.000    0.131  0.000
+7                                  Management entity                Public company   35     7  20.000 10.042 35.892    0.000    0.131  0.000
+8                                  Management entity         Mixed-capital company   12     4  33.333 13.812 60.938    0.000    0.131  0.000
+9  Waste generation coefficient in fee formula (wgc)                            No 1358   104   7.658  6.360  9.195    0.083    0.046  0.333
+10 Waste generation coefficient in fee formula (wgc)                           Yes  152    18  11.842  7.623 17.942    0.083    0.046  0.333
+11                             Population size range                         <=30k 1046    63   6.023  4.736  7.632    0.000    0.143  0.000
+12                             Population size range                       30-100k  283    32  11.307  8.124 15.527    0.000    0.143  0.000
+13                             Population size range                      100-250k  103    21  20.388 13.740 29.166    0.000    0.143  0.000
+14                             Population size range                       250k-1M   67     5   7.463  3.230 16.309    0.000    0.143  0.000
+15                             Population size range                           >1M   11     1   9.091  1.623 37.736    0.000    0.143  0.000
+16                                            Region                         North   49     4   8.163  3.220 19.189    0.127    0.060  0.382
+17                                            Region                     Northeast   59     0   0.000  0.000  6.113    0.127    0.060  0.382
+18                                            Region                  Central-West   90     7   7.778  3.818 15.194    0.127    0.060  0.382
+19                                            Region                     Southeast  490    41   8.367  6.228 11.155    0.127    0.060  0.382
+20                                            Region                         South  822    70   8.516  6.795 10.622    0.127    0.060  0.382
+21                      Charges for special services                            No 1183    94   7.946  6.537  9.627    0.731    0.009  0.748
+22                      Charges for special services                           Yes  327    28   8.563  5.991 12.097    0.731    0.009  0.748
+23                              Selective collection                            No  629    35   5.564  4.028  7.640    0.003    0.078  0.014
+24                              Selective collection                           Yes  881    87   9.875  8.076 12.023    0.003    0.078  0.014
+25             Water consumption in fee formula (wc)                            No 1469   117   7.965  6.687  9.461    0.374    0.025  0.748
+26             Water consumption in fee formula (wc)                           Yes   41     5  12.195  5.323 25.545    0.374    0.025  0.748
+
+== Cruzamento mecanismo x wgc x entidade (n, YES, %YES) ==
+                   msc2 wgc_f    mgmt2    n YES  pct   lo   hi
+1 IPTU or separate bill    No Autarchy   20   1  5.0  0.9 23.6
+2 IPTU or separate bill    No    Other 1170  80  6.8  5.5  8.4
+3 IPTU or separate bill   Yes Autarchy    3   0  0.0  0.0 56.2
+4 IPTU or separate bill   Yes    Other  124   7  5.6  2.8 11.2
+5   Water bill / tariff    No Autarchy   29   2  6.9  1.9 22.0
+6   Water bill / tariff    No    Other  139  21 15.1 10.1 22.0
+7   Water bill / tariff   Yes Autarchy   12   8 66.7 39.1 86.2
+8   Water bill / tariff   Yes    Other   13   3 23.1  8.2 50.3
+
+== Regressão logística (YES = autossuficiente) ==
+                                     OR 2.5 % 97.5 %     p
+(Intercept)                       0.032 0.009  0.093 0.000
+msc3Specific fee on separate bill 0.598 0.142  1.698 0.400
+msc3Water bill/tariff             2.661 1.607  4.331 0.000
+mgmt3Autarchy                     1.101 0.477  2.371 0.813
+mgmt3Public/mixed company         3.292 1.502  6.717 0.002
+wgc_fYes                          1.473 0.820  2.515 0.173
+size_ord                          1.442 1.167  1.766 0.001
+regiaoNortheast                   0.000 0.000  0.000 0.976
+regiaoCentral-West                0.866 0.238  3.575 0.831
+regiaoSoutheast                   1.179 0.434  4.161 0.770
+regiaoSouth                       1.269 0.472  4.449 0.670
+AIC: 812.5  | n = 1510 | eventos = 122 
+
+Colinearidade msc x flags (tabela cruzada):
+                               
+                                   0    1
+  Tariff                           5    0
+  Specific fee on separate bill   64    1
+  Specific fee on IPTU bill     1235   17
+  Fee on water bill               73  115
+
+Universo IBGE com população 2021: 5570 municípios; pop = 213317639 
+Incluídos encontrados no universo: 1511 de 1511 
+Códigos da amostra ausentes no IBGE: 290035 310790 261618 
+        regiao universo incluidos pct_incl pop_univ pop_incl pct_pop
+1        North      450        49   10.889 18906962  5842646   30.90
+2    Northeast     1794        59    3.289 57667842 13778571   23.89
+3 Central-West      467        90   19.272 16707336  8477630   50.74
+4    Southeast     1668       491   29.436 89632912 46210482   51.56
+5        South     1191       822   69.018 30402587 25423453   83.62
+  size_band universo incluidos pct_incl pop_univ pop_incl pct_pop
+1     <=30k     4388      1044    23.79 46664851 10797949   23.14
+2   30-100k      856       286    33.41 43630276 15638799   35.84
+3  100-250k      210       103    49.05 31974207 16383973   51.24
+4   250k-1M       99        67    67.68 44338597 31634271   71.35
+5       >1M       17        11    64.71 46709708 25277790   54.12
+TOTAL: incl = 1511 (27.1% dos municípios; 46.8% da população) 
+Qui-quadrado região x inclusão: p = <2e-16  V = 0.545 
+Qui-quadrado porte x inclusão: p = <2e-16  V = 0.183 
+
+Regressão de inclusão (OR):
+                      OR 2.5 % 97.5 %
+(Intercept)         0.07  0.05   0.10
+regiaoNortheast     0.32  0.21   0.48
+regiaoCentral-West  2.53  1.72   3.77
+regiaoSoutheast     4.02  2.92   5.64
+regiaoSouth        27.33 19.62  38.83
+size_band30-100k    2.99  2.44   3.66
+size_band100-250k   4.72  3.39   6.59
+size_band250k-1M   12.59  7.66  21.17
+size_band>1M       17.94  5.62  61.81
+
+%YES por região e porte (amostra analisada):
+# A tibble: 5 × 4
+  regiao           n   YES   pct
+  <fct>        <int> <int> <dbl>
+1 North           49     4   8.2
+2 Northeast       59     0   0  
+3 Central-West    90     7   7.8
+4 Southeast      490    41   8.4
+5 South          822    70   8.5
+# A tibble: 5 × 4
+  size_band     n   YES   pct
+  <fct>     <int> <int> <dbl>
+1 <=30k      1046    63   6  
+2 30-100k     283    32  11.3
+3 100-250k    103    21  20.4
+4 250k-1M      67     5   7.5
+5 >1M          11     1   9.1
+                                      Characteristic                         Level  All Self_sufficient Not_self_sufficient pct_col_all pct_row_YES
+1                                             Region                         North   49               4                  45         3.2         8.2
+2                                             Region                     Northeast   59               0                  59         3.9         0.0
+3                                             Region                  Central-West   90               7                  83         6.0         7.8
+4                                             Region                     Southeast  490              41                 449        32.5         8.4
+5                                             Region                         South  822              70                 752        54.4         8.5
+6                              Population size range                         <=30k 1046              63                 983        69.3         6.0
+7                              Population size range                       30-100k  283              32                 251        18.7        11.3
+8                              Population size range                      100-250k  103              21                  82         6.8        20.4
+9                              Population size range                       250k-1M   67               5                  62         4.4         7.5
+10                             Population size range                           >1M   11               1                  10         0.7         9.1
+11                     Management entity (resp_mang)  Direct public administration 1399             100                1299        92.6         7.1
+12                     Management entity (resp_mang)  Autarchy (autonomous agency)   64              11                  53         4.2        17.2
+13                     Management entity (resp_mang)                Public company   35               7                  28         2.3        20.0
+14                     Management entity (resp_mang)         Mixed-capital company   12               4                   8         0.8        33.3
+15                    Fee collection mechanism (msc)                        Tariff    5               2                   3         0.3        40.0
+16                    Fee collection mechanism (msc) Specific fee on separate bill   65               3                  62         4.3         4.6
+17                    Fee collection mechanism (msc)     Specific fee on IPTU bill 1252              85                1167        82.9         6.8
+18                    Fee collection mechanism (msc)             Fee on water bill  188              32                 156        12.5        17.0
+19 Waste generation coefficient in fee formula (wgc)                            No 1358             104                1254        89.9         7.7
+20 Waste generation coefficient in fee formula (wgc)                           Yes  152              18                 134        10.1        11.8
+21                Charges for special services (css)                            No 1183              94                1089        78.3         7.9
+22                Charges for special services (css)                           Yes  327              28                 299        21.7         8.6
+23                        Selective collection (swc)                            No  629              35                 594        41.7         5.6
+24                        Selective collection (swc)                           Yes  881              87                 794        58.3         9.9

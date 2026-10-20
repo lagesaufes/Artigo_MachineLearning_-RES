@@ -1,0 +1,114 @@
+---
+title: "Factors associated with financial self-sufficiency in municipal solid waste management: reproducible analysis (revised version)"
+subtitle: "Data and code companion"
+format:
+  html:
+    toc: true
+    embed-resources: true
+    code-fold: true
+execute:
+  echo: true
+  warning: false
+  message: false
+params:
+  rodar_tudo: false
+---
+
+# How to run
+
+The analysis is organized in numbered scripts (run them in order from this folder). By default this document **reads the saved outputs** (`saidas/`, `figuras/`); set `rodar_tudo: true` in the header to re-run every script (about 10 minutes).
+
+```{r}
+#| label: setup
+#| code-fold: false
+suppressPackageStartupMessages({library(dplyr); library(knitr)})
+dir_an <- getwd()
+saida <- file.path(dir_an, "saidas"); fig <- file.path(dir_an, "figuras")
+if (isTRUE(params$rodar_tudo)) {
+  scripts <- c("02_holdout.R", "03_cv_repetida.R", "04_descritiva_associacoes.R", "05_arvore_estabilidade.R",
+               "06_figuras.R", "07_casos.R", "08_sensibilidade_limiar.R", "09_logisticas_finais.R", "10_tabelas_manuscrito.R", "11_exportar_dicionario.R")
+  for (s in scripts) system2("Rscript", s)
+}
+```
+
+| Script | Purpose |
+|---|---|
+| `00_replicacao_original.R` | Reproduces the originally submitted analysis and its diagnostics (train–test contamination, pruning by resubstitution error) |
+| `00b_perfil_dados.R` | Data profiling and definition of IN005 |
+| `01_funcoes.R` | Variable dictionary, preparation, models, metrics |
+| `02_holdout.R` | 80/20 stratified split (seed 0) and hold-out evaluation |
+| `03_cv_repetida.R` | Repeated stratified cross-validation (10 × 5), permutation importance |
+| `04_descritiva_associacoes.R` | Sample description, associations, representativeness (IBGE) |
+| `05_arvore_estabilidade.R` | Final tree, bootstrap stability, test-set confidence intervals |
+| `06_figuras.R` | Figures (300 dpi) |
+| `07_casos.R` – `11_exportar_dicionario.R` | Cases, sensitivity, logistic regressions, extra tables, dictionary |
+
+# Outcome
+
+Self-sufficiency is SNIS indicator IN005 = FN222/FN220 × 100 (revenue from fees and tariffs ÷ total expenditure on MSW management); municipalities with IN005 ≥ 100% are classified as self-sufficient.
+
+```{r}
+source(file.path(dir_an, "01_funcoes.R"))
+dat_all <- ler_dados(file.path(dir_an, "dados", "DadosSNIS.csv"))
+dat <- dat_all[!is.na(dat_all$y), ]
+tab <- as.data.frame(table(Class = dat$y)); tab$Percent <- round(100 * tab$Freq / sum(tab$Freq), 1)
+kable(tab, caption = paste0("Analyzed municipalities (n = ", nrow(dat), "; ", nrow(dat_all) - nrow(dat), " excluded for missing IN005)"))
+```
+
+# Table 1 – Sample description
+
+```{r}
+kable(read.csv(file.path(saida, "tabela_descritiva_amostra.csv")), digits = 1)
+```
+
+# Associations and representativeness
+
+```{r}
+kable(read.csv(file.path(saida, "descritiva_associacoes.csv")) %>% mutate(across(where(is.numeric), ~round(.x, 3))))
+kable(read.csv(file.path(saida, "representatividade_regiao.csv")) %>% mutate(across(where(is.numeric), ~round(.x, 1))), caption = "Inclusion by region (Table S2)")
+kable(read.csv(file.path(saida, "representatividade_porte.csv")) %>% mutate(across(where(is.numeric), ~round(.x, 1))), caption = "Inclusion by size range (Table S2)")
+kable(read.csv(file.path(saida, "logistica_final.csv")) %>% mutate(across(where(is.numeric), ~round(.x, 3))), caption = "Logistic regressions (Table S4)")
+```
+
+# Model performance
+
+Repeated cross-validation (10 × 5-fold; all steps repeated inside each training fold):
+
+```{r}
+cvr <- read.csv(file.path(saida, "cv_resumo_metricas.csv"))
+kable(cvr %>% select(modelo, AUC__mean, AUC__sd, PR_AUC__mean, Balanced_accuracy__mean, Sensitivity__mean, Specificity__mean, TP, FP, TN, FN) %>% mutate(across(where(is.numeric), ~round(.x, 3))))
+```
+
+Hold-out test set (n = 302; 19 self-sufficient), bootstrap 95% CI:
+
+```{r}
+kable(read.csv(file.path(saida, "holdout_ic_bootstrap.csv")) %>% mutate(across(where(is.numeric), ~round(.x, 3))))
+```
+
+![Figure 1 – ROC and precision–recall curves](figuras/Fig4_ROC_PR.png)
+
+![Figure 2 – Cross-validated error by tree size](figuras/Fig2_erro_validacao_cruzada.png)
+
+# Tree, importance and stability
+
+![Figure 3 – Final decision tree (training set)](figuras/Fig1_arvore_final.png)
+
+![Figure 4 – Variable importance](figuras/Fig3_importancia_variaveis.png)
+
+![Figure S1 – Stability of the tree across 500 bootstrap samples](figuras/FigS1_estabilidade_arvore.png)
+
+```{r}
+kable(read.csv(file.path(saida, "cv_importancia_grupos.csv")) %>% mutate(across(where(is.numeric), ~round(.x, 4))), caption = "Permutation importance by variable group (decrease in AUC)")
+```
+
+# Sensitivity to the outcome definition
+
+```{r}
+kable(t(read.csv(file.path(saida, "sensibilidade_limiar.csv")) %>% mutate(across(where(is.numeric), ~round(.x, 3)))))
+```
+
+# Session information
+
+```{r}
+sessionInfo()
+```

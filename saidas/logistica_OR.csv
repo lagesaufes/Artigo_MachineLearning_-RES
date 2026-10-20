@@ -1,0 +1,12 @@
+"","OR","2.5 %","97.5 %","p"
+"(Intercept)",0.0324,0.0088,0.093,0
+"msc3Specific fee on separate bill",0.5979,0.142,1.6983,0.4004
+"msc3Water bill/tariff",2.6613,1.6067,4.3306,1e-04
+"mgmt3Autarchy",1.1008,0.4773,2.3714,0.8132
+"mgmt3Public/mixed company",3.292,1.502,6.7165,0.0017
+"wgc_fYes",1.473,0.8204,2.5146,0.1731
+"size_ord",1.4422,1.1674,1.7662,5e-04
+"regiaoNortheast",0,0,0,0.9756
+"regiaoCentral-West",0.8661,0.2377,3.575,0.8312
+"regiaoSoutheast",1.1792,0.4337,4.1608,0.7698
+"regiaoSouth",1.2686,0.472,4.4493,0.6703

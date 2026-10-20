@@ -1,0 +1,96 @@
+repetição 1/10 concluída (0.4 min)
+repetição 2/10 concluída (0.7 min)
+repetição 3/10 concluída (1.0 min)
+repetição 4/10 concluída (1.4 min)
+repetição 5/10 concluída (1.7 min)
+repetição 6/10 concluída (1.8 min)
+repetição 7/10 concluída (1.8 min)
+repetição 8/10 concluída (1.9 min)
+repetição 9/10 concluída (1.9 min)
+repetição 10/10 concluída (2.0 min)
+                           modelo AUC__mean AUC__sd PR_AUC__mean PR_AUC__sd Accuracy__mean Accuracy__sd Balanced_accuracy__mean Balanced_accuracy__sd
+1       Baseline (majority class)     0.500   0.000        0.081      0.000          0.919        0.000                   0.500                 0.000
+2               Tree-1 (balanced)     0.580   0.017        0.113      0.010          0.755        0.030                   0.572                 0.017
+3               Tree-2 (balanced)     0.569   0.013        0.111      0.008          0.733        0.028                   0.562                 0.012
+4               Tree-3 (balanced)     0.564   0.014        0.109      0.004          0.756        0.025                   0.558                 0.010
+5             Tree-3 (unweighted)     0.495   0.000        0.080      0.000          0.919        0.000                   0.500                 0.000
+6              Bagging (balanced)     0.638   0.012        0.124      0.009          0.726        0.009                   0.585                 0.012
+7        Random forest (standard)     0.627   0.013        0.128      0.014          0.919        0.001                   0.504                 0.004
+8        Random forest (balanced)     0.642   0.013        0.131      0.008          0.756        0.005                   0.589                 0.010
+9    RF balanced: structural only     0.585   0.013        0.138      0.004          0.733        0.010                   0.590                 0.009
+10   RF balanced: actionable only     0.635   0.014        0.123      0.010          0.751        0.006                   0.581                 0.013
+11      RF balanced: all + region     0.643   0.013        0.134      0.011          0.762        0.006                   0.589                 0.011
+12 Logistic (msc3+mgmt3+wgc+size)     0.627   0.006        0.151      0.004          0.918        0.000                   0.499                 0.000
+   Sensitivity__mean Sensitivity__sd Specificity__mean Specificity__sd PPV__mean PPV__sd NPV__mean NPV__sd F1__mean F1__sd Kappa__mean Kappa__sd
+1              0.000           0.000             1.000           0.000       NaN      NA     0.919   0.000      NaN     NA       0.000     0.000
+2              0.353           0.047             0.790           0.036     0.131   0.018     0.933   0.003    0.189  0.019       0.081     0.024
+3              0.357           0.046             0.767           0.034     0.119   0.008     0.931   0.003    0.178  0.010       0.064     0.012
+4              0.321           0.045             0.795           0.031     0.121   0.006     0.930   0.002    0.175  0.009       0.066     0.009
+5              0.000           0.000             1.000           0.000       NaN      NA     0.919   0.000      NaN     NA       0.000     0.000
+6              0.416           0.019             0.753           0.008     0.129   0.008     0.936   0.002    0.197  0.011       0.084     0.013
+7              0.009           0.008             0.999           0.000     0.367   0.358     0.920   0.001    0.029  0.007       0.015     0.015
+8              0.390           0.017             0.788           0.005     0.140   0.007     0.936   0.002    0.206  0.010       0.098     0.011
+9              0.420           0.028             0.760           0.013     0.133   0.004     0.937   0.002    0.203  0.007       0.091     0.007
+10             0.380           0.024             0.783           0.006     0.133   0.009     0.935   0.002    0.197  0.013       0.088     0.014
+11             0.383           0.021             0.795           0.006     0.141   0.008     0.936   0.002    0.206  0.011       0.100     0.013
+12             0.000           0.000             0.999           0.001     0.000   0.000     0.919   0.000      NaN     NA      -0.002     0.001
+   MCC__mean MCC__sd   TP    FP   TN    FN
+1      0.000   0.000  0.0   0.0 1388 122.0
+2      0.095   0.025 43.1 291.3 1097  78.9
+3      0.078   0.014 43.5 324.0 1064  78.5
+4      0.077   0.011 39.2 285.2 1103  82.8
+5      0.000   0.000  0.0   0.0 1388 122.0
+6      0.105   0.016 50.7 342.2 1046  71.3
+7      0.048   0.052  1.1   1.2 1387 120.9
+8      0.116   0.013 47.6 293.7 1094  74.4
+9      0.113   0.010 51.3 332.9 1055  70.7
+10     0.105   0.017 46.3 300.8 1087  75.7
+11     0.117   0.015 46.7 284.2 1104  75.3
+12    -0.008   0.003  0.0   1.4 1387 122.0
+                           modelo AUC_lo AUC_rep1 AUC_hi
+1               Tree-1 (balanced) 0.5259   0.5791 0.6324
+2               Tree-2 (balanced) 0.5081   0.5631 0.6182
+3               Tree-3 (balanced) 0.4776   0.5359 0.5942
+4             Tree-3 (unweighted) 0.4453   0.4952 0.5451
+5              Bagging (balanced) 0.5836   0.6326 0.6817
+6        Random forest (standard) 0.5594   0.6106 0.6619
+7        Random forest (balanced) 0.5788   0.6285 0.6783
+8    RF balanced: structural only 0.5328   0.5917 0.6506
+9    RF balanced: actionable only 0.5687   0.6175 0.6662
+10      RF balanced: all + region 0.5823   0.6334 0.6844
+11 Logistic (msc3+mgmt3+wgc+size) 0.5657   0.6225 0.6794
+
+== Importância por permutação: variáveis (top 15) ==
+         variable mean_dAUC       sd       se
+1       resp_mang  0.020091 0.015333 0.003067
+2  pop_size_range  0.017365 0.010869 0.002174
+3             msc  0.012747 0.011605 0.002321
+4              se  0.010316 0.009233 0.001847
+5             fwb  0.009417 0.009630 0.001926
+6              fq  0.007809 0.014034 0.002807
+7           co154  0.006996 0.019699 0.003940
+8              gc  0.005444 0.007802 0.001560
+9             swc  0.005371 0.015235 0.003047
+10             fv  0.005231 0.011132 0.002226
+11            wgc  0.002693 0.005173 0.001035
+12             ba  0.001680 0.006296 0.001259
+13            ot2  0.001583 0.004060 0.000812
+14            mfu  0.001553 0.014543 0.002909
+15             sf  0.001145 0.005739 0.001148
+
+== Importância por permutação: grupos ==
+                     group mean_dAUC       sd       se
+1 Fee collection mechanism  0.030952 0.023804 0.004761
+2               Governance  0.020418 0.018814 0.003763
+3         Services covered  0.019745 0.024377 0.004875
+4           Municipal size  0.015409 0.012143 0.002429
+5 Fee calculation criteria  0.009740 0.036964 0.007393
+6      Taxpayer categories  0.001953 0.011408 0.002282
+7                Fee scope -0.002030 0.006258 0.001252
+
+Árvore sem ponderação: nº de divisões escolhidas (1-EP) nos 50 folds:
+
+ 0 
+50 
+
+Tempo total: 2 min

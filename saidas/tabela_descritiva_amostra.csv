@@ -1,0 +1,25 @@
+"Characteristic","Level","All","Self_sufficient","Not_self_sufficient","pct_col_all","pct_row_YES"
+"Region","North",49,4,45,3.2,8.2
+"Region","Northeast",59,0,59,3.9,0
+"Region","Central-West",90,7,83,6,7.8
+"Region","Southeast",490,41,449,32.5,8.4
+"Region","South",822,70,752,54.4,8.5
+"Population size range","<=30k",1046,63,983,69.3,6
+"Population size range","30-100k",283,32,251,18.7,11.3
+"Population size range","100-250k",103,21,82,6.8,20.4
+"Population size range","250k-1M",67,5,62,4.4,7.5
+"Population size range",">1M",11,1,10,0.7,9.1
+"Management entity (resp_mang)","Direct public administration",1399,100,1299,92.6,7.1
+"Management entity (resp_mang)","Autarchy (autonomous agency)",64,11,53,4.2,17.2
+"Management entity (resp_mang)","Public company",35,7,28,2.3,20
+"Management entity (resp_mang)","Mixed-capital company",12,4,8,0.8,33.3
+"Fee collection mechanism (msc)","Tariff",5,2,3,0.3,40
+"Fee collection mechanism (msc)","Specific fee on separate bill",65,3,62,4.3,4.6
+"Fee collection mechanism (msc)","Specific fee on IPTU bill",1252,85,1167,82.9,6.8
+"Fee collection mechanism (msc)","Fee on water bill",188,32,156,12.5,17
+"Waste generation coefficient in fee formula (wgc)","No",1358,104,1254,89.9,7.7
+"Waste generation coefficient in fee formula (wgc)","Yes",152,18,134,10.1,11.8
+"Charges for special services (css)","No",1183,94,1089,78.3,7.9
+"Charges for special services (css)","Yes",327,28,299,21.7,8.6
+"Selective collection (swc)","No",629,35,594,41.7,5.6
+"Selective collection (swc)","Yes",881,87,794,58.3,9.9

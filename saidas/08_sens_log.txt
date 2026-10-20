@@ -1,0 +1,59 @@
+IN005 exatamente 100.00: 24 | entre 99.99 e 100.01: 24 | > 100: 98 | >= 75: 260 | >= 50: 487 
+
+===== IN005 >= 100% (primary) =====
+YES: 122 (8.1%) | RF balanced CV-AUC: 0.641 +/- 0.012 | PR-AUC: 0.136 | logistic CV-AUC: 0.625 
+% YES by mechanism:IPTU/separate bill  Water bill/tariff 
+               6.7               17.6 
+% YES by management:          Direct Autarchy/company 
+             7.1             19.8 
+Adjusted OR (95% CI):
+                           2.5 % 97.5 %
+msc2Water bill/tariff 2.51  1.57   3.95
+mgmt2Autarchy/company 1.81  0.99   3.18
+wgc                   1.40  0.79   2.38
+pop_size_range        1.30  1.06   1.57
+
+===== IN005 > 100% (strict) =====
+YES: 98 (6.5%) | RF balanced CV-AUC: 0.649 +/- 0.008 | PR-AUC: 0.127 | logistic CV-AUC: 0.624 
+% YES by mechanism:IPTU/separate bill  Water bill/tariff 
+               5.2               15.0 
+% YES by management:          Direct Autarchy/company 
+             5.9             14.4 
+Adjusted OR (95% CI):
+                           2.5 % 97.5 %
+msc2Water bill/tariff 2.86  1.72   4.65
+mgmt2Autarchy/company 1.39  0.70   2.63
+wgc                   1.47  0.78   2.59
+pop_size_range        1.33  1.06   1.63
+
+===== IN005 >= 75% (PLANARES balance) =====
+YES: 260 (17.2%) | RF balanced CV-AUC: 0.65 +/- 0.008 | PR-AUC: 0.322 | logistic CV-AUC: 0.636 
+% YES by mechanism:IPTU/separate bill  Water bill/tariff 
+              14.5               35.8 
+% YES by management:          Direct Autarchy/company 
+            15.3             41.4 
+Adjusted OR (95% CI):
+                           2.5 % 97.5 %
+msc2Water bill/tariff 2.72  1.90   3.86
+mgmt2Autarchy/company 2.29  1.45   3.57
+wgc                   1.33  0.86   2.02
+pop_size_range        1.30  1.12   1.51
+                       [,1]   [,2]    [,3]
+n_yes               122.000 98.000 260.000
+prevalence            0.081  0.065   0.172
+AUC_RF_CV             0.641  0.649   0.650
+AUC_RF_sd             0.012  0.008   0.008
+PRAUC_RF_CV           0.136  0.127   0.322
+AUC_logistic_CV       0.625  0.624   0.636
+OR_water_bill         2.513  2.862   2.718
+OR_wb_lo              1.567  1.720   1.900
+OR_wb_hi              3.947  4.653   3.858
+OR_autarchy_company   1.808  1.391   2.286
+OR_ac_lo              0.992  0.700   1.447
+OR_ac_hi              3.181  2.626   3.574
+OR_wgc                1.405  1.466   1.330
+OR_wgc_lo             0.787  0.780   0.856
+OR_wgc_hi             2.381  2.588   2.018
+OR_size_per_band      1.300  1.326   1.305
+OR_sz_lo              1.064  1.062   1.124
+OR_sz_hi              1.573  1.634   1.510

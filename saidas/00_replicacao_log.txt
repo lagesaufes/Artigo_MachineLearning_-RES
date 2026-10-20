@@ -1,0 +1,194 @@
+﻿Dimensões: 1511 85 
+
+IN005 resumo (autossuficiência financeira, %):
+   Min. 1st Qu.  Median    Mean 3rd Qu.    Max.     NAs 
+   0.06   12.19   30.37   41.37   61.52  479.41       1 
+NA em in005: 1 
+in005 >= 100: 122 
+in005 < 100: 1388 
+
+Distribuição de y (original):
+
+ NOT  YES 
+1389  122 
+
+   NOT    YES 
+0.9193 0.0807 
+
+Níveis de msc (fn202):
+
+            Tarifa   TaxaboletoEspec. TaxaEspecificaIPTU      TaxBoletoAgua 
+                 5                 65               1253                188 
+
+Níveis de resp_mang (renp_gest):
+
+     Adm.publicaDireta              Autarquia         EmpresaPublica SociedadeMistacomAdmPu 
+                  1400                     64                     35                     12 
+
+pfi (fn201):
+
+   S 
+1511 
+
+wgc (cp) valores:
+
+   0    1 
+1359  152 
+
+Treino: 1208  Teste: 303 
+
+ NOT  YES 
+1112   96 
+
+NOT YES 
+277  26 
+
+== printcp Tree3 (original; ajustada com data = df, ou seja, TODO o banco) ==
+
+Classification tree:
+rpart(formula = y ~ resp_mang + ua + ar + lz + su + ba + sf + 
+    bs + wgc + pop_size_rang + css + msc + pfi + fq + wc + fv + 
+    ot2 + mfu + wcol + tr + df + stsw + rm + stc + gc + co154 + 
+    swc + fsptb + tbe + tariff + fwb + fwsb + fciot + re + co + 
+    se + vacantLand + `in` + tb + fm, data = df, method = "class", 
+    xval = 10, minsplit = 20, minbucket = 10, cp = 0.0075)
+
+Variables actually used in tree construction:
+[1] msc       resp_mang wgc      
+
+Root node error: 122/1511 = 0.080741
+
+n= 1511 
+
+        CP nsplit rel error xerror     xstd
+1 0.010929      0   1.00000 1.0000 0.086804
+2 0.007500      3   0.96721 1.0164 0.087449
+
+== printcp Tree1 (original; data = df) ==
+
+Classification tree:
+rpart(formula = y ~ resp_mang + ua + ar + lz + su + ba + sf + 
+    wc + fv + bs + wgc + pop_size_rang + css + msc + pfi, data = df, 
+    method = "class", xval = 10, minsplit = 20, minbucket = 10, 
+    cp = 0.005)
+
+Variables actually used in tree construction:
+[1] msc       resp_mang wgc      
+
+Root node error: 122/1511 = 0.080741
+
+n= 1511 
+
+        CP nsplit rel error xerror     xstd
+1 0.010929      0   1.00000 1.0000 0.086804
+2 0.005000      3   0.96721 0.9918 0.086478
+
+== printcp Tree2 (original; data = df_train) ==
+
+Classification tree:
+rpart(formula = y ~ resp_mang + ua + ar + lz + su + ba + sf + 
+    wc + fv + bs + wgc + pop_size_rang + css + msc + pfi + fq + 
+    wc + fv + ot2 + mfu + wcol + tr + df + stsw + rm + stc + 
+    gc + co154 + swc, data = df_train, method = "class", xval = 10, 
+    minsplit = 2, cp = 0.0078)
+
+Variables actually used in tree construction:
+ [1] ba            css           lz            msc           ot2           pop_size_rang resp_mang     stc           stsw         
+[10] wgc          
+
+Root node error: 96/1208 = 0.07947
+
+n= 1208 
+
+         CP nsplit rel error xerror     xstd
+1 0.0138889      0   1.00000 1.0000 0.097923
+2 0.0104167      4   0.93750 1.0312 0.099307
+3 0.0078125      8   0.89583 1.1250 0.103301
+4 0.0078000     14   0.84375 1.1875 0.105842
+
+best_cp (T1,T2,T3) = 0.005 0.0078 0.0075 
+
+Bagging OOB misclassification error: 0.081 
+
+RF OOB:
+
+Call:
+ randomForest(formula = y ~ renp_gest + ua + fa + zn + su + ba +      sf + bs + wgc + faixa_populacional + css + msc + fq + wc +      fv + ot2 + uf + wcol + tr + df + stsw + rm + stc + gc + fsptb +      tbe + tariff + fwb + fwsb + fciot + re + co + se + vacantLand +      tb + fm, data = df_train_clean, importance = TRUE, ntree = 500,      mtry = 10) 
+               Type of random forest: classification
+                     Number of trees: 500
+No. of variables tried at each split: 10
+
+        OOB estimate of  error rate: 8.28%
+Confusion matrix:
+     NOT YES class.error
+NOT 1105   7 0.006294964
+YES   93   3 0.968750000
+
+== TABELA 1 REPLICADA ==
+                     TREE-1 TREE-2 TREE-3 Bagg1 RanFor
+Accuracy              0.914  0.908  0.914 0.914  0.914
+Kappa                 0.060  0.045  0.060 0.000  0.000
+AccuracyLower         0.877  0.869  0.877 0.877  0.877
+AccuracyUpper         0.943  0.938  0.943 0.943  0.943
+AccuracyNull          0.914  0.914  0.914 0.914  0.914
+AccuracyPValue        0.552  0.703  0.552 0.552  0.552
+McnemarPValue         0.000  0.000  0.000 0.000  0.000
+Sensitivity           0.996  0.989  0.996 1.000  1.000
+Specificity           0.038  0.038  0.038 0.000  0.000
+Pos Pred Value        0.917  0.916  0.917 0.914  0.914
+Neg Pred Value        0.500  0.250  0.500   NaN    NaN
+Precision             0.917  0.916  0.917 0.914  0.914
+Recall                0.996  0.989  0.996 1.000  1.000
+F1                    0.955  0.951  0.955 0.955  0.955
+Prevalence            0.914  0.914  0.914 0.914  0.914
+Detection Rate        0.911  0.904  0.911 0.914  0.914
+Detection Prevalence  0.993  0.987  0.993 1.000  1.000
+Balanced Accuracy     0.517  0.514  0.517 0.500  0.500
+
+== Matrizes de confusão no teste (linhas = predito, colunas = observado) ==
+m1 
+          Reference
+Prediction NOT YES
+       NOT 276  25
+       YES   1   1
+m2 
+          Reference
+Prediction NOT YES
+       NOT 274  25
+       YES   3   1
+m3 
+          Reference
+Prediction NOT YES
+       NOT 276  25
+       YES   1   1
+cb 
+          Reference
+Prediction NOT YES
+       NOT 277  26
+       YES   0   0
+
+Positive class usada pelo caret (Sensitivity refere-se a): NOT 
+
+== Tree-3 original: nós terminais ==
+n= 1511 
+
+node), split, n, loss, yval, (yprob)
+      * denotes terminal node
+
+ 1) root 1511 122 NOT (0.91925877 0.08074123)  
+   2) msc=TaxaboletoEspec.,TaxaEspecificaIPTU 1318  88 NOT (0.93323217 0.06676783) *
+   3) msc=Tarifa,TaxBoletoAgua 193  34 NOT (0.82383420 0.17616580)  
+     6) wgc< 0.5 168  23 NOT (0.86309524 0.13690476) *
+     7) wgc>=0.5 25  11 NOT (0.56000000 0.44000000)  
+      14) resp_mang=Adm.publicaDireta 13   3 NOT (0.76923077 0.23076923) *
+      15) resp_mang=Autarquia 12   4 YES (0.33333333 0.66666667) *
+
+== variable.importance Tree-3 original ==
+          msc           wgc           fwb     resp_mang         fsptb pop_size_rang           ot2          fwsb            ba            su 
+         4.03          4.00          2.82          2.75          1.06          0.99          0.59          0.46          0.40          0.40 
+           wc        tariff 
+         0.23          0.16 
+
+Erro de resubstituição Tree-3 na amostra toda: 0.0781 
+Erro Tree-3 no TESTE (que fez parte do treino!): 0.0858 
+Observações do TESTE que estavam no treino de Tree-3 (data = df):  303 de 303 
