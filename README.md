@@ -65,3 +65,9 @@ Rscript 11_exportar_dicionario.R
 ```
 
 Every script locates the data and output folders relative to its own location, and random seeds are fixed in each script. The saved outputs in `saidas/` and `figuras/` are included, so the downstream scripts (e.g., `06_figuras.R`) and the Quarto report (`quarto render Article-R-Script.qmd`) can be run without repeating the time-consuming steps.
+
+## License
+
+* **Code** (R scripts, Quarto report): [MIT License](LICENSE).
+* **Data compiled in this repository** (`dados/`) and the derived tables and figures (`saidas/`, `figuras/`): [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE-DATA.txt). Please attribute the associated article and the original sources below.
+* The underlying public sources keep their own terms of use: SNIS (Brazilian Ministry of Cities, *Diagnóstico do manejo de resíduos sólidos urbanos*, 2021) and IBGE (municipality list and population estimates). Municipal legislation is public.
